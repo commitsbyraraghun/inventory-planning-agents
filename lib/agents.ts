@@ -8,7 +8,7 @@ import { getLocation, getProduct, type Dataset } from "./data";
 import type { Model } from "./llm";
 import { describeLine } from "./describe";
 import {
-  AS_OF, DELAY_BUFFER_DAYS, isSupplierDelayed, openOrders, scopeStatuses, STRATEGIES, type Plan, type Scope, type Strategy,
+  AS_OF, DELAY_BUFFER_DAYS, TRANSFER_DAYS, isSupplierDelayed, openOrders, scopeStatuses, STRATEGIES, type Plan, type PlanLine, type Scope, type Strategy,
 } from "./planning";
 
 export type Agents = {
@@ -49,11 +49,36 @@ function newPurchases(data: Dataset, plan: Plan) {
   return [...bySupplier.values()];
 }
 
+/** Why a line arrives when it does, in words, from the same rules the calculator used. */
+function lineTiming(data: Dataset, line: PlanLine): string {
+  if (line.kind === "transfer_now") return `Moves now: ${TRANSFER_DAYS} days to arrive`;
+  const product = getProduct(data, line.productId);
+  if (line.kind === "purchase") return `Ordered now from ${supplierName(data, product.supplierId)}: ${product.leadTimeDays} days lead time`;
+  const order = openOrders(data).find((o) => o.productId === line.productId && o.locationId === line.fromId && !o.overdue);
+  if (!order) return `Moves when inbound stock lands, plus ${TRANSFER_DAYS} days to move`;
+  const delay = order.supplierDelayed ? `, plus ${DELAY_BUFFER_DAYS} days allowed for the supplier delay` : "";
+  return `After ${order.orderId} lands in ${getLocation(data, order.locationId).city}: expected ${order.expectedDate}${delay}, plus ${TRANSFER_DAYS} days to move`;
+}
+
+/**
+ * Finds "N ... from City to City" in the agent's text where no plan line moves exactly N between those cities.
+ * The number check alone misses these, because N often appears elsewhere in the data.
+ */
+function misstatedMoves(data: Dataset, plan: Plan, texts: string[]): string[] {
+  const city = (id: string | null) => (id ? getLocation(data, id).city : "");
+  // A quantity, up to four words of product name (never "from"), then "from City to City".
+  const pattern = /(?<![\w.])(\d+)\s+(?:(?!from\b)[A-Za-z][\w-]*\s+){0,4}?from\s+([A-Z][a-z]+)\s+to\s+([A-Z][a-z]+)/g;
+  return texts.flatMap((text) => [...text.matchAll(pattern)].flatMap(([phrase, quantity, from, to]) =>
+    plan.lines.some((l) => l.quantity === Number(quantity) && city(l.fromId) === from && city(l.toId) === to)
+      ? []
+      : [`"${phrase}" does not match any plan line. Use the exact quantities from get_plan_details, or leave line quantities out.`]));
+}
+
 function planDetails(data: Dataset, plan: Plan) {
   return {
     strategy: plan.strategy,
     totals: plan.totals,
-    lines: plan.lines.map((line) => ({ lineId: line.lineId, description: describeLine(data, line), arrivesBy: line.arrivesBy, purchaseValue: line.purchaseValue })),
+    lines: plan.lines.map((line) => ({ lineId: line.lineId, description: describeLine(data, line), arrivesBy: line.arrivesBy, timing: lineTiming(data, line), purchaseValue: line.purchaseValue })),
     shopsShortBeforeSupplyArrives: plan.gaps.map((g) => ({ product: getProduct(data, g.productId).name, city: getLocation(data, g.locationId).city, shortUnits: g.shortUnits, days: g.coverNeededDays })),
     newPurchases: newPurchases(data, plan),
     warehousesAfterTransfers: plan.donorImpact.map((d) => ({ product: getProduct(data, d.productId).name, city: getLocation(data, d.locationId).city, before: d.before, after: d.after, safetyStock: d.safetyStock, reorderPoint: d.reorderPoint })),
@@ -154,7 +179,10 @@ Say revise only for a real problem that the summary and trade-offs do not alread
       tools: [{ name: "get_plan_details", description: "Every line of the plan", parameters: noArgs, run: () => planDetails(data, plan) }],
       requiredTools: ["get_plan_details"],
       instructions: `You are the Replenishment Action agent. ${RULES}
-Write the proposal the planner will approve, change or reject. Describe what moves, what is bought and what risks they accept, including any open reviewer concerns. You cannot submit anything: submission happens only after the planner approves.`,
+Write the proposal the planner will approve, change or reject. Describe what moves, what is bought and what risks they accept, including any open reviewer concerns.
+The planner sees every line with its exact quantity next to your text, so do not restate individual line quantities: use the plan's totals, the shops left short and the effect on warehouses.
+You cannot submit anything: submission happens only after the planner approves.`,
+      check: (a) => misstatedMoves(data, plan, [a.title, a.summary, ...a.decisionsNeeded]),
     }),
 
     interpretChange: (message, plan) => runAgent({

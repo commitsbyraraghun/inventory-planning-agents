@@ -37,3 +37,45 @@ describe("Inventory Optimisation sees the supply facts behind each option", () =
     });
   });
 });
+
+describe("Every plan line explains its own date", () => {
+  it("shows why later transfers arrive when they do", async () => {
+    const review = { verdict: "pass", concerns: [], summary: "Fine." };
+    const agents = createAgents(scripted(["get_plan_details", "get_open_orders"], review), SEED);
+    const { toolUses } = await agents.review({ request: "Heatwave", choice }, options.transfer_and_wait);
+    const lines = (toolUses.find((u) => u.tool === "get_plan_details")!.output as { lines: { lineId: string; arrivesBy: string; timing: string }[] }).lines;
+    expect(lines.find((l) => l.lineId === "P004-transfer_later-WH01-ST03")).toMatchObject({
+      arrivesBy: "2026-08-02",
+      timing: "After ORD-1004 lands in Chicago: expected 2026-07-23, plus 7 days allowed for the supplier delay, plus 3 days to move",
+    });
+    expect(lines.find((l) => l.lineId === "P004-transfer_now-WH01-ST04")!.timing).toBe("Moves now: 3 days to arrive");
+    const bought = options.transfer_and_buy.lines.find((l) => l.kind === "purchase")!;
+    const buyAgents = createAgents(scripted(["get_plan_details", "get_open_orders"], review), SEED);
+    const buyUses = (await buyAgents.review({ request: "Heatwave", choice }, options.transfer_and_buy)).toolUses;
+    const buyLines = (buyUses.find((u) => u.tool === "get_plan_details")!.output as { lines: { lineId: string; timing: string }[] }).lines;
+    expect(buyLines.find((l) => l.lineId === bought.lineId)!.timing).toBe("Ordered now from PowerTool Depot: 21 days lead time");
+  });
+});
+
+describe("Replenishment Action cannot misstate a move", () => {
+  const wrong = {
+    title: "Transfer and wait", summary: "Move stock now and use the open order.",
+    decisionsNeeded: ["Approve moving 14 Leaf Blower X2 from Chicago to Seattle, 11 from Chicago to Portland and 10 from Dallas to Portland."],
+  };
+  const right = { ...wrong, decisionsNeeded: ["Approve moving 14 Leaf Blower X2 from Chicago to Seattle, 1 from Chicago to Portland and 10 from Dallas to Portland."] };
+
+  it("rejects a quantity between two cities that no plan line has, then accepts the corrected text", async () => {
+    const turns = [["get_plan_details", {}], ["submit_answer", wrong], ["submit_answer", right]] as const;
+    const model: Model = {
+      async complete() {
+        const [name, args] = turns[calls++];
+        return { content: "", toolCalls: [{ id: `c${calls}`, name, arguments: JSON.stringify(args) }] };
+      },
+    };
+    let calls = 0;
+    const result = await createAgents(model, SEED).draft({ choice, reviewerConcerns: [] }, options.transfer_and_wait);
+    expect(result.rejectedAnswers).toHaveLength(1);
+    expect(result.rejectedAnswers[0]).toContain("11 from Chicago to Portland");
+    expect(result.answer).toEqual(right);
+  });
+});
