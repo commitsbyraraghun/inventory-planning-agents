@@ -1,6 +1,11 @@
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 import { SOURCE_TABLES, type Dataset } from "./data";
 import type { RunState } from "./run";
+
+type SourceTable = (typeof SOURCE_TABLES)[number];
+
+/** All the store needs from a database: run one statement with $1-style parameters. */
+export type Db = { query(text: string, params?: unknown[]): Promise<{ rows: Record<string, unknown>[] }> };
 
 export interface RunStore {
   get(id: string): Promise<RunState | null>;
@@ -10,39 +15,61 @@ export interface RunStore {
   loadDataset(): Promise<Dataset>;
 }
 
-export function supabaseStore(): RunStore {
-  // Created on first use, so the app still starts (with live runs off) before Supabase is set up.
-  let client: SupabaseClient | undefined;
-  const connect = () =>
-    (client ??= createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
-      auth: { persistSession: false },
-    }));
+export function postgresStore(db: Db): RunStore {
   return {
     async get(id) {
-      const { data, error } = await connect().from("runs").select("state").eq("id", id).maybeSingle();
-      if (error) throw error;
-      return (data?.state as RunState) ?? null;
+      const { rows } = await db.query("select state from runs where id = $1", [id]);
+      return (rows[0]?.state as RunState | undefined) ?? null;
     },
     async save(state) {
-      const { data, error } = await connect().rpc("save_run", { p_state: state, p_expected_revision: state.revision });
-      if (error) throw error;
-      return data ? { ...state, revision: state.revision + 1 } : null;
+      const { rows } = await db.query("select save_run($1::jsonb, $2) as saved", [JSON.stringify(state), state.revision]);
+      return rows[0]?.saved === true ? { ...state, revision: state.revision + 1 } : null;
     },
     async countLiveRunsSince(isoTime) {
-      const { count, error } = await connect().from("runs").select("id", { count: "exact", head: true })
-        .eq("source", "live").gte("created_at", isoTime);
-      if (error) throw error;
-      return count ?? 0;
+      const { rows } = await db.query(
+        "select count(*)::int as n from runs where source = 'live' and created_at >= $1", [isoTime],
+      );
+      return Number(rows[0]?.n ?? 0);
     },
     async loadDataset() {
-      const tables = await Promise.all(SOURCE_TABLES.map(async (table) => {
-        const { data, error } = await connect().from(table).select("*");
-        if (error) throw error;
-        return [table, data] as const;
-      }));
+      const tables = await Promise.all(
+        SOURCE_TABLES.map(async (table) => [table, (await db.query(`select * from ${table}`)).rows] as const),
+      );
       return Object.fromEntries(tables) as unknown as Dataset;
     },
   };
+}
+
+/** Neon over HTTPS. Connects on first use, so the app still starts (with live runs off) without a database. */
+export function neonStore(): RunStore {
+  let sql: NeonQueryFunction<false, false> | undefined;
+  return postgresStore({
+    async query(text, params = []) {
+      sql ??= neon(process.env.DATABASE_URL ?? "");
+      return { rows: (await sql.query(text, params)) as Record<string, unknown>[] };
+    },
+  });
+}
+
+/**
+ * Loads Microsoft's tables unchanged. A table that already has rows is left alone, so this is safe to run again.
+ * Returns, per table, whether it was loaded now and how many rows it has afterwards.
+ */
+export async function seedDatabase(db: Db, dataset: Dataset): Promise<Record<SourceTable, { loaded: boolean; rows: number }>> {
+  const count = async (table: SourceTable) =>
+    Number((await db.query(`select count(*)::int as n from ${table}`)).rows[0]?.n ?? 0);
+  const result = {} as Record<SourceTable, { loaded: boolean; rows: number }>;
+  for (const table of SOURCE_TABLES) {
+    const empty = (await count(table)) === 0;
+    if (empty) {
+      // json_populate_recordset matches JSON keys to column names exactly, so values go in unchanged.
+      await db.query(`insert into ${table} select * from json_populate_recordset(null::${table}, $1::json)`, [
+        JSON.stringify(dataset[table]),
+      ]);
+    }
+    result[table] = { loaded: empty, rows: await count(table) };
+  }
+  return result;
 }
 
 /** For tests and scripts: same behaviour, kept in memory. */

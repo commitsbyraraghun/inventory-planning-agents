@@ -6,7 +6,7 @@ afterEach(() => vi.unstubAllEnvs());
 
 describe("productionDeps", () => {
   it("refuses live runs politely when no keys or access code are set", async () => {
-    for (const name of ["LLM_API_KEY", "OPENAI_API_KEY", "NEXT_PUBLIC_SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "LIVE_ACCESS_CODE"]) {
+    for (const name of ["LLM_API_KEY", "OPENAI_API_KEY", "DATABASE_URL", "LIVE_ACCESS_CODE"]) {
       vi.stubEnv(name, "");
     }
     const reply = await createRun(productionDeps(), { request: "Heatwave", accessCode: "x" });

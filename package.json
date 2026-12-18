@@ -9,13 +9,13 @@
     "start": "next start",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "seed": "tsx --env-file=.env.local scripts/load-seed.ts",
+    "db:setup": "tsx --env-file=.env.local scripts/db-setup.ts",
     "record": "tsx --env-file=.env.local scripts/record-run.ts",
     "evaluate": "tsx --env-file=.env.local scripts/evaluate.ts",
     "check-release": "tsx scripts/check-release.ts"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.115.0",
+    "@neondatabase/serverless": "^1.2.2",
     "next": "16.3.2",
     "openai": "^6.49.0",
     "react": "19.2.8",
@@ -23,6 +23,7 @@
     "zod": "^4.0.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

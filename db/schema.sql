@@ -1,57 +1,57 @@
--- Run once in the Supabase SQL editor. Source tables keep Microsoft's column names exactly.
+-- Applied by `npm run db:setup`, which is safe to run again. Source tables keep Microsoft's column names exactly.
 
-create table products (
+create table if not exists products (
   "productId" text primary key, name text not null, category text not null, "unitCost" integer not null,
   "leadTimeDays" integer not null, "supplierId" text not null, "baseOnHand" integer not null, "baseWeeklyUnits" integer not null
 );
-create table stores (
+create table if not exists stores (
   "storeId" text primary key, name text not null, city text not null, state text not null, region text not null, type text not null
 );
-create table suppliers (
+create table if not exists suppliers (
   "supplierId" text primary key, name text not null, region text not null, "reliabilityScore" double precision not null
 );
-create table inventory (
+create table if not exists inventory (
   "productId" text not null, "storeId" text not null, "onHand" integer not null,
   "reorderPoint" integer not null, "safetyStock" integer not null, primary key ("productId", "storeId")
 );
-create table demandhistory (
+create table if not exists demandhistory (
   "productId" text not null, "storeId" text not null, "weekStart" text not null, units integer not null,
   primary key ("productId", "storeId", "weekStart")
 );
-create table externalsignals (
+create table if not exists externalsignals (
   "signalId" text primary key, "signalType" text not null, headline text not null, region text not null,
   "affectedCategories" text not null, score double precision not null, source text not null
 );
-create table replenishmentorders (
+create table if not exists replenishmentorders (
   "orderId" text primary key, type text not null, status text not null, "createdDate" text not null,
   "itemsJson" text not null, "requestedBy" text not null, "approvedBy" text not null
 );
 
 -- App tables
-create table runs (
+create table if not exists runs (
   id uuid primary key, request text not null, source text not null check (source in ('live', 'recorded')),
   stage text not null, revision integer not null default 0, state jsonb not null,
   created_at timestamptz not null default now(), updated_at timestamptz not null default now()
 );
-create table run_events (
+create table if not exists run_events (
   run_id uuid not null references runs(id) on delete cascade, seq integer not null,
   actor text not null, title text not null, explanation text not null, details jsonb, at timestamptz not null,
   primary key (run_id, seq)
 );
-create table proposals (
+create table if not exists proposals (
   run_id uuid not null references runs(id) on delete cascade, version integer not null,
   plan jsonb not null, text jsonb not null, created_at timestamptz not null default now(),
   primary key (run_id, version)
 );
-create table decisions (
+create table if not exists decisions (
   run_id uuid not null references runs(id) on delete cascade, version integer not null,
   action text not null check (action in ('approve', 'reject', 'change')), name text not null,
   reason text not null, at timestamptz not null
 );
-create index runs_created_at on runs (created_at);
+create index if not exists runs_created_at on runs (created_at);
 
 -- Saves one step atomically. Returns false if someone else saved first.
-create function save_run(p_state jsonb, p_expected_revision integer) returns boolean
+create or replace function save_run(p_state jsonb, p_expected_revision integer) returns boolean
 language plpgsql set search_path = public as $$
 declare
   v_id uuid := (p_state->>'id')::uuid;
@@ -88,7 +88,8 @@ begin
 end;
 $$;
 
--- Visitors never touch the database directly. Only the server's secret key can.
+-- Visitors never touch the database directly: only the server holds the connection string, and Neon's
+-- Data API stays off. Row level security is a second guard in case that API is ever switched on.
 alter table products enable row level security;
 alter table stores enable row level security;
 alter table suppliers enable row level security;
@@ -100,4 +101,4 @@ alter table runs enable row level security;
 alter table run_events enable row level security;
 alter table proposals enable row level security;
 alter table decisions enable row level security;
-revoke execute on function save_run(jsonb, integer) from public, anon, authenticated;
+revoke execute on function save_run(jsonb, integer) from public;
