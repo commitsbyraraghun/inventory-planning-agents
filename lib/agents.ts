@@ -63,15 +63,29 @@ function lineTiming(data: Dataset, line: PlanLine): string {
 /**
  * Finds "N ... from City to City" in the agent's text where no plan line moves exactly N between those cities.
  * The number check alone misses these, because N often appears elsewhere in the data.
+ * "N from City to A, B and C" is a total: it must equal the lines from City to those places added up,
+ * all together, or for one kind of move, one product, or both.
  */
 function misstatedMoves(data: Dataset, plan: Plan, texts: string[]): string[] {
   const city = (id: string | null) => (id ? getLocation(data, id).city : "");
-  // A quantity, up to four words of product name (never "from"), then "from City to City".
-  const pattern = /(?<![\w.])(\d+)\s+(?:(?!from\b)[A-Za-z][\w-]*\s+){0,4}?from\s+([A-Z][a-z]+)\s+to\s+([A-Z][a-z]+)/g;
-  return texts.flatMap((text) => [...text.matchAll(pattern)].flatMap(([phrase, quantity, from, to]) =>
-    plan.lines.some((l) => l.quantity === Number(quantity) && city(l.fromId) === from && city(l.toId) === to)
-      ? []
-      : [`"${phrase}" does not match any plan line. Use the exact quantities from get_plan_details, or leave line quantities out.`]));
+  const known = [...new Set(data.stores.map((s) => s.city))].join("|");
+  const more = `(?:\\s*,\\s*(?:and\\s+)?|\\s+and\\s+)(?:${known})\\b`;
+  // A quantity, up to four words of product name (never "from"), "from City to City", then any more known cities.
+  const pattern = new RegExp(
+    `(?<![\\w.])(\\d+)\\s+(?:(?!from\\b)[A-Za-z][\\w-]*\\s+){0,4}?from\\s+([A-Z][a-z]+)\\s+to\\s+([A-Z][a-z]+(?:${more})*)`, "g");
+  const totals = (from: string, to: string[]) => {
+    const lines = plan.lines.filter((l) => city(l.fromId) === from && to.includes(city(l.toId)));
+    const groups = [() => "", (l: PlanLine) => l.kind, (l: PlanLine) => l.productId, (l: PlanLine) => `${l.productId} ${l.kind}`];
+    return groups.flatMap((key) => Object.values(Object.groupBy(lines, key)).map((g) => g!.reduce((n, l) => n + l.quantity, 0)));
+  };
+  return texts.flatMap((text) => [...text.matchAll(pattern)].flatMap(([phrase, quantity, from, list]) => {
+    const [to, ...others] = list.split(/\s*,\s*(?:and\s+)?|\s+and\s+/);
+    const n = Number(quantity);
+    const matches =
+      plan.lines.some((l) => l.quantity === n && city(l.fromId) === from && city(l.toId) === to) ||
+      (others.length > 0 && totals(from, [to, ...others]).includes(n));
+    return matches ? [] : [`"${phrase}" does not match any plan line. Use the exact quantities from get_plan_details, or leave line quantities out.`];
+  }));
 }
 
 function planDetails(data: Dataset, plan: Plan) {

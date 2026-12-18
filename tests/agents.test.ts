@@ -78,4 +78,26 @@ describe("Replenishment Action cannot misstate a move", () => {
     expect(result.rejectedAnswers[0]).toContain("11 from Chicago to Portland");
     expect(result.answer).toEqual(right);
   });
+
+  it("checks a move to a list of cities against the total of those lines", async () => {
+    // All locations: Chicago later sends 36 to Portland, 35 to Seattle, 25 to Boston and 24 to Brooklyn, 120 in all.
+    const network = { productIds: ["P004"], locationIds: ["ST01", "ST02", "ST03", "ST04", "WH01", "WH02"] };
+    const plan = buildPlan(SEED, network, "transfer_and_wait");
+    const text = (n: number) => ({
+      title: "Transfer and wait", summary: "Move stock now and use the open order.",
+      decisionsNeeded: [`Approve moving ${n} units from Chicago to Portland, Seattle, Boston and Brooklyn once ORD-1004 lands.`],
+    });
+    const turns = [["get_plan_details", {}], ["submit_answer", text(96)], ["submit_answer", text(120)]] as const;
+    let calls = 0;
+    const model: Model = {
+      async complete() {
+        const [name, args] = turns[calls++];
+        return { content: "", toolCalls: [{ id: `c${calls}`, name, arguments: JSON.stringify(args) }] };
+      },
+    };
+    const result = await createAgents(model, SEED).draft({ choice, reviewerConcerns: [] }, plan);
+    expect(result.rejectedAnswers).toHaveLength(1);
+    expect(result.rejectedAnswers[0]).toContain('"96 units from Chicago to Portland, Seattle, Boston and Brooklyn" does not match');
+    expect(result.answer).toEqual(text(120));
+  });
 });
