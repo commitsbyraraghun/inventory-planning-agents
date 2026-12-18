@@ -46,13 +46,14 @@ Without any settings the page still works: it replays the recorded runs in `data
 
 ## Measured results
 
-Every change to the agents was measured before and after; the files are in `evals/`. On GPT-6 Luna, after three fixes, small samples (two runs per test):
+On GPT-6 Luna, ten runs of each scenario plus ten runs of a reviewer test (`evals/summary.md`):
 
-- Reached the decision with the right products and places: 4 of 4
-- Chose an option that another option beats on both shortage and spend: 0 of 4 (3 of 4 before the fixes)
-- Reviewer caught a deliberately bad plan: 2 of 2
+- Reached the decision with the right products and places: 20 of 20
+- Chose an option that another option beats on both shortage and spend: 1 of 20. In that heatwave run the optimiser distrusted the delayed open order and bought from the same delayed supplier instead, and the reviewer let it through because the risk was disclosed
+- Reviewer caught a deliberately bad plan: 10 of 10
+- Answers the checks sent back: 2, both invented numbers, both corrected on the retry
 
-These are early numbers. The ten-run evaluation will replace them.
+Every change to the agents was measured before and after, and each set of results is kept in `evals/`. Three fixes to what the agents are shown took the dominated choices from 3 of 4 runs to 0 of 4 in a two-run check. A fix to the drafting check then removed the false rejections that had stopped 1 of 10 all-locations runs (`evals/before-city-lists.md`).
 
 ## Code map
 
@@ -66,7 +67,7 @@ These are early numbers. The ten-run evaluation will replace them.
 | `lib/store.ts`, `db/schema.sql` | Saving runs in Postgres; each step is saved atomically |
 | `app/`, `components/` | The page and the "How it works" case study |
 | `scripts/` | Database setup, recording runs, evaluation, release check |
-| `tests/` | 65 tests; storage tests run the real schema on PGlite |
+| `tests/` | 67 tests; storage tests run the real schema on PGlite |
 
 ## Checks before release
 

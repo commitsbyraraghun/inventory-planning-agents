@@ -57,6 +57,12 @@ export default function HowItWorks() {
         <li>Stockouts in exposed shops compared with the same period last season</li>
         <li>Share of runs where the reviewer caught a real problem</li>
       </ul>
+      <p>
+        What I measured in this demo, on GPT-6 Luna: in 20 runs, every one reached the decision with the right products and places,
+        and 1 chose an option that another option beats on both shortage and spend. The reviewer caught a deliberately bad plan in 10
+        of 10 runs.{" "}
+        <a href="https://github.com/commitsbyraraghun/inventory-planning-agents/blob/main/evals/summary.md">Full results</a>.
+      </p>
 
       <h2>Taking it to production</h2>
       <ul>
