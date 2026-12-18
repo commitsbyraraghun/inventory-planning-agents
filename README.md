@@ -6,15 +6,7 @@ Built on Microsoft's Agentic Inventory Planning MicroHack data (MIT licence, see
 
 ## How it works
 
-```
-Planner's question
-  -> Demand Sensing agent       which products, which places, which signals matter
-  -> calculator (code)          three options: transfer and wait, transfer and buy, buy only
-  -> Inventory Optimisation     chooses an option and explains the trade-off
-  -> Plan Reviewer              challenges the choice; can send it back once
-  -> Replenishment Action       writes the proposal
-  -> planner                    approves, changes or rejects an exact version
-```
+![The workflow: the planner's question goes to the Demand Sensing agent, then the calculator (code) builds three options, the Inventory Optimisation agent chooses one, the Plan Reviewer challenges it and can send it back once, the Replenishment Action agent writes the proposal, the planner approves, changes or rejects an exact version, and approved actions are recorded as simulated, never sent.](docs/workflow.svg)
 
 - **The coordinator is code, not an agent.** It decides the route, so every run follows the same rules.
 - **Agents never do arithmetic.** All quantities come from `lib/planning.ts`, which is tested against an answer key.
