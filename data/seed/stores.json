@@ -1,0 +1,8 @@
+[
+{"city": "Boston", "name": "Boston Store", "region": "Northeast", "state": "MA", "storeId": "ST01", "type": "retail"},
+{"city": "Brooklyn", "name": "Brooklyn Store", "region": "Northeast", "state": "NY", "storeId": "ST02", "type": "retail"},
+{"city": "Portland", "name": "Portland Store", "region": "Pacific Northwest", "state": "OR", "storeId": "ST03", "type": "retail"},
+{"city": "Seattle", "name": "Seattle Store", "region": "Pacific Northwest", "state": "WA", "storeId": "ST04", "type": "retail"},
+{"city": "Chicago", "name": "Chicago Warehouse", "region": "Midwest", "state": "IL", "storeId": "WH01", "type": "warehouse"},
+{"city": "Dallas", "name": "Dallas Warehouse", "region": "South", "state": "TX", "storeId": "WH02", "type": "warehouse"}
+]

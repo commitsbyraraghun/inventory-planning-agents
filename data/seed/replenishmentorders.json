@@ -1,0 +1,6 @@
+[
+{"approvedBy": "Sam Rivera", "createdDate": "2026-06-15", "itemsJson": "[{\"sku\": \"P007\", \"location\": \"WH01\", \"quantity\": 200}]", "orderId": "ORD-1001", "requestedBy": "Inventory Optimisation Agent", "status": "submitted", "type": "purchase"},
+{"approvedBy": "Sam Rivera", "createdDate": "2026-06-22", "itemsJson": "[{\"sku\": \"P002\", \"location\": \"ST01\", \"quantity\": 60}]", "orderId": "ORD-1002", "requestedBy": "Planning Team", "status": "completed", "type": "transfer"},
+{"approvedBy": "Sam Rivera", "createdDate": "2026-06-28", "itemsJson": "[{\"sku\": \"P010\", \"location\": \"WH02\", \"quantity\": 120}]", "orderId": "ORD-1003", "requestedBy": "Inventory Optimisation Agent", "status": "rejected", "type": "purchase"},
+{"approvedBy": "Jordan Lee", "createdDate": "2026-07-02", "itemsJson": "[{\"sku\": \"P004\", \"location\": \"WH01\", \"quantity\": 150}]", "orderId": "ORD-1004", "requestedBy": "Inventory Optimisation Agent", "status": "submitted", "type": "purchase"}
+]

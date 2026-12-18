@@ -1,0 +1,33 @@
+{
+  "name": "inventory-planning-agents",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "seed": "tsx --env-file=.env.local scripts/load-seed.ts",
+    "record": "tsx --env-file=.env.local scripts/record-run.ts",
+    "evaluate": "tsx --env-file=.env.local scripts/evaluate.ts",
+    "check-release": "tsx scripts/check-release.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.115.0",
+    "next": "16.3.2",
+    "openai": "^6.49.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tsx": "^4.0.0",
+    "typescript": "^5",
+    "vitest": "^4.1.11"
+  }
+}

@@ -1,0 +1,14 @@
+[
+{"baseOnHand": 40, "baseWeeklyUnits": 8, "category": "garden_and_lawn", "leadTimeDays": 14, "name": "Lawn Mower Pro", "productId": "P001", "supplierId": "S01", "unitCost": 180},
+{"baseOnHand": 150, "baseWeeklyUnits": 30, "category": "garden_and_lawn", "leadTimeDays": 7, "name": "Garden Hose 50ft", "productId": "P002", "supplierId": "S01", "unitCost": 25},
+{"baseOnHand": 200, "baseWeeklyUnits": 45, "category": "garden_and_lawn", "leadTimeDays": 10, "name": "Fertilizer 20lb", "productId": "P003", "supplierId": "S01", "unitCost": 18},
+{"baseOnHand": 30, "baseWeeklyUnits": 20, "category": "outdoor_power_tools", "leadTimeDays": 21, "name": "Leaf Blower X2", "productId": "P004", "supplierId": "S02", "unitCost": 95},
+{"baseOnHand": 25, "baseWeeklyUnits": 12, "category": "outdoor_power_tools", "leadTimeDays": 21, "name": "Chainsaw 16in", "productId": "P005", "supplierId": "S02", "unitCost": 140},
+{"baseOnHand": 28, "baseWeeklyUnits": 15, "category": "outdoor_power_tools", "leadTimeDays": 18, "name": "Hedge Trimmer", "productId": "P006", "supplierId": "S02", "unitCost": 85},
+{"baseOnHand": 300, "baseWeeklyUnits": 50, "category": "paint_and_supplies", "leadTimeDays": 7, "name": "Interior Paint 1gal", "productId": "P007", "supplierId": "S03", "unitCost": 22},
+{"baseOnHand": 250, "baseWeeklyUnits": 40, "category": "paint_and_supplies", "leadTimeDays": 5, "name": "Paint Roller Set", "productId": "P008", "supplierId": "S03", "unitCost": 12},
+{"baseOnHand": 400, "baseWeeklyUnits": 60, "category": "paint_and_supplies", "leadTimeDays": 5, "name": "Painters Tape", "productId": "P009", "supplierId": "S03", "unitCost": 6},
+{"baseOnHand": 90, "baseWeeklyUnits": 18, "category": "smart_home", "leadTimeDays": 12, "name": "Smart Thermostat", "productId": "P010", "supplierId": "S04", "unitCost": 110},
+{"baseOnHand": 80, "baseWeeklyUnits": 16, "category": "smart_home", "leadTimeDays": 12, "name": "Video Doorbell", "productId": "P011", "supplierId": "S04", "unitCost": 130},
+{"baseOnHand": 180, "baseWeeklyUnits": 35, "category": "smart_home", "leadTimeDays": 9, "name": "Smart Plug 4-pack", "productId": "P012", "supplierId": "S04", "unitCost": 28}
+]

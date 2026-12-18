@@ -1,0 +1,10 @@
+[
+{"affectedCategories": "outdoor_power_tools,garden_and_lawn", "headline": "Prolonged heatwave and early spring across the Pacific Northwest", "region": "Pacific Northwest", "score": 0.8, "signalId": "SIG01", "signalType": "weather", "source": "WeatherIQ"},
+{"affectedCategories": "outdoor_power_tools", "headline": "Sharp spike in online searches for leaf blowers and lawn tools", "region": "National", "score": 0.75, "signalId": "SIG02", "signalType": "search_trend", "source": "SearchIQ"},
+{"affectedCategories": "outdoor_power_tools", "headline": "Major competitor reported out of stock on chainsaws", "region": "West", "score": 0.6, "signalId": "SIG03", "signalType": "competitor", "source": "MarketIQ"},
+{"affectedCategories": "paint_and_supplies,garden_and_lawn", "headline": "Home improvement season demand surge expected", "region": "National", "score": 0.5, "signalId": "SIG04", "signalType": "news", "source": "NewsIQ"},
+{"affectedCategories": "smart_home", "headline": "Competitor launches smart-home bundle promotion", "region": "National", "score": 0.4, "signalId": "SIG05", "signalType": "promo", "source": "MarketIQ"},
+{"affectedCategories": "outdoor_power_tools", "headline": "Active storm season forecast for the Northeast", "region": "Northeast", "score": 0.55, "signalId": "SIG06", "signalType": "weather", "source": "WeatherIQ"},
+{"affectedCategories": "outdoor_power_tools", "headline": "Supplier delay reported at PowerTool Depot", "region": "West", "score": 0.65, "signalId": "SIG07", "signalType": "supply", "source": "SupplyIQ"},
+{"affectedCategories": "paint_and_supplies", "headline": "Interior painting projects trending on social media", "region": "National", "score": 0.45, "signalId": "SIG08", "signalType": "search_trend", "source": "SearchIQ"}
+]
