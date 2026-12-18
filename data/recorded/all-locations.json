@@ -1,0 +1,832 @@
+{
+  "key": "all-locations",
+  "title": "Leaf blowers, all locations",
+  "request": "Storm season and the heatwave are both coming. Check leaf blowers (P004) at every store and warehouse in the network and prepare what we need.",
+  "state": {
+    "id": "66d341dd-8311-4d56-9605-0e5d5bf13fc6",
+    "request": "Storm season and the heatwave are both coming. Check leaf blowers (P004) at every store and warehouse in the network and prepare what we need.",
+    "source": "recorded",
+    "stage": "awaiting_decision",
+    "revision": 0,
+    "assessment": {
+      "understood": true,
+      "clarifyingQuestion": null,
+      "productIds": [
+        "P004"
+      ],
+      "locationIds": [
+        "ST01",
+        "ST02",
+        "ST03",
+        "ST04",
+        "WH01",
+        "WH02"
+      ],
+      "relevantSignalIds": [
+        "SIG01",
+        "SIG07"
+      ],
+      "summary": "Sample answer from a fake agent."
+    },
+    "statuses": [
+      {
+        "productId": "P004",
+        "locationId": "ST01",
+        "onHand": 30,
+        "reorderPoint": 60,
+        "safetyStock": 30,
+        "leadTimeDays": 21,
+        "dailyDemand": 1,
+        "daysOfCover": 30,
+        "status": "at_risk"
+      },
+      {
+        "productId": "P004",
+        "locationId": "ST02",
+        "onHand": 30,
+        "reorderPoint": 60,
+        "safetyStock": 30,
+        "leadTimeDays": 21,
+        "dailyDemand": 1,
+        "daysOfCover": 30,
+        "status": "at_risk"
+      },
+      {
+        "productId": "P004",
+        "locationId": "ST03",
+        "onHand": 8,
+        "reorderPoint": 60,
+        "safetyStock": 30,
+        "leadTimeDays": 21,
+        "dailyDemand": 1,
+        "daysOfCover": 8,
+        "status": "critical"
+      },
+      {
+        "productId": "P004",
+        "locationId": "ST04",
+        "onHand": 6,
+        "reorderPoint": 60,
+        "safetyStock": 30,
+        "leadTimeDays": 21,
+        "dailyDemand": 1,
+        "daysOfCover": 6,
+        "status": "critical"
+      },
+      {
+        "productId": "P004",
+        "locationId": "WH01",
+        "onHand": 45,
+        "reorderPoint": 60,
+        "safetyStock": 30,
+        "leadTimeDays": 21,
+        "dailyDemand": null,
+        "daysOfCover": null,
+        "status": "at_risk"
+      },
+      {
+        "productId": "P004",
+        "locationId": "WH02",
+        "onHand": 40,
+        "reorderPoint": 60,
+        "safetyStock": 30,
+        "leadTimeDays": 21,
+        "dailyDemand": null,
+        "daysOfCover": null,
+        "status": "at_risk"
+      }
+    ],
+    "overdueOrders": [
+      {
+        "orderId": "ORD-1001",
+        "productId": "P007",
+        "locationId": "WH01",
+        "quantity": 200,
+        "expectedDate": "2026-06-22",
+        "daysAway": -21,
+        "overdue": true,
+        "supplierDelayed": false
+      }
+    ],
+    "options": {
+      "transfer_and_wait": {
+        "strategy": "transfer_and_wait",
+        "asOf": "2026-07-13",
+        "lines": [
+          {
+            "lineId": "P004-transfer_now-WH01-ST04",
+            "kind": "transfer_now",
+            "productId": "P004",
+            "fromId": "WH01",
+            "toId": "ST04",
+            "quantity": 14,
+            "arrivesBy": "2026-07-16",
+            "unitCost": 95,
+            "purchaseValue": 0
+          },
+          {
+            "lineId": "P004-transfer_now-WH02-ST03",
+            "kind": "transfer_now",
+            "productId": "P004",
+            "fromId": "WH02",
+            "toId": "ST03",
+            "quantity": 10,
+            "arrivesBy": "2026-07-16",
+            "unitCost": 95,
+            "purchaseValue": 0
+          },
+          {
+            "lineId": "P004-transfer_now-WH01-ST03",
+            "kind": "transfer_now",
+            "productId": "P004",
+            "fromId": "WH01",
+            "toId": "ST03",
+            "quantity": 1,
+            "arrivesBy": "2026-07-16",
+            "unitCost": 95,
+            "purchaseValue": 0
+          },
+          {
+            "lineId": "P004-transfer_later-WH01-ST03",
+            "kind": "transfer_later",
+            "productId": "P004",
+            "fromId": "WH01",
+            "toId": "ST03",
+            "quantity": 36,
+            "arrivesBy": "2026-08-02",
+            "unitCost": 95,
+            "purchaseValue": 0
+          },
+          {
+            "lineId": "P004-transfer_later-WH01-ST04",
+            "kind": "transfer_later",
+            "productId": "P004",
+            "fromId": "WH01",
+            "toId": "ST04",
+            "quantity": 35,
+            "arrivesBy": "2026-08-02",
+            "unitCost": 95,
+            "purchaseValue": 0
+          },
+          {
+            "lineId": "P004-transfer_later-WH01-ST01",
+            "kind": "transfer_later",
+            "productId": "P004",
+            "fromId": "WH01",
+            "toId": "ST01",
+            "quantity": 25,
+            "arrivesBy": "2026-08-02",
+            "unitCost": 95,
+            "purchaseValue": 0
+          },
+          {
+            "lineId": "P004-transfer_later-WH01-ST02",
+            "kind": "transfer_later",
+            "productId": "P004",
+            "fromId": "WH01",
+            "toId": "ST02",
+            "quantity": 24,
+            "arrivesBy": "2026-08-02",
+            "unitCost": 95,
+            "purchaseValue": 0
+          },
+          {
+            "lineId": "P004-purchase-supplier-WH02",
+            "kind": "purchase",
+            "productId": "P004",
+            "fromId": null,
+            "toId": "WH02",
+            "quantity": 51,
+            "arrivesBy": "2026-08-03",
+            "unitCost": 95,
+            "purchaseValue": 4845
+          }
+        ],
+        "coverTargets": [
+          {
+            "productId": "P004",
+            "locationId": "ST01",
+            "coverNeededDays": 20,
+            "unitsNeeded": 0
+          },
+          {
+            "productId": "P004",
+            "locationId": "ST02",
+            "coverNeededDays": 20,
+            "unitsNeeded": 0
+          },
+          {
+            "productId": "P004",
+            "locationId": "ST03",
+            "coverNeededDays": 20,
+            "unitsNeeded": 12
+          },
+          {
+            "productId": "P004",
+            "locationId": "ST04",
+            "coverNeededDays": 20,
+            "unitsNeeded": 14
+          }
+        ],
+        "gaps": [
+          {
+            "productId": "P004",
+            "locationId": "ST03",
+            "shortUnits": 1,
+            "coverNeededDays": 20
+          }
+        ],
+        "donorImpact": [
+          {
+            "productId": "P004",
+            "locationId": "WH01",
+            "before": 45,
+            "after": 30,
+            "safetyStock": 30,
+            "reorderPoint": 60
+          },
+          {
+            "productId": "P004",
+            "locationId": "WH02",
+            "before": 40,
+            "after": 30,
+            "safetyStock": 30,
+            "reorderPoint": 60
+          }
+        ],
+        "totals": {
+          "unitsNow": 25,
+          "unitsLater": 120,
+          "unitsBought": 51,
+          "purchaseValue": 4845,
+          "unitsShort": 1
+        }
+      },
+      "transfer_and_buy": {
+        "strategy": "transfer_and_buy",
+        "asOf": "2026-07-13",
+        "lines": [
+          {
+            "lineId": "P004-transfer_now-WH01-ST04",
+            "kind": "transfer_now",
+            "productId": "P004",
+            "fromId": "WH01",
+            "toId": "ST04",
+            "quantity": 14,
+            "arrivesBy": "2026-07-16",
+            "unitCost": 95,
+            "purchaseValue": 0
+          },
+          {
+            "lineId": "P004-transfer_now-WH02-ST03",
+            "kind": "transfer_now",
+            "productId": "P004",
+            "fromId": "WH02",
+            "toId": "ST03",
+            "quantity": 10,
+            "arrivesBy": "2026-07-16",
+            "unitCost": 95,
+            "purchaseValue": 0
+          },
+          {
+            "lineId": "P004-transfer_now-WH01-ST03",
+            "kind": "transfer_now",
+            "productId": "P004",
+            "fromId": "WH01",
+            "toId": "ST03",
+            "quantity": 1,
+            "arrivesBy": "2026-07-16",
+            "unitCost": 95,
+            "purchaseValue": 0
+          },
+          {
+            "lineId": "P004-purchase-supplier-WH01",
+            "kind": "purchase",
+            "productId": "P004",
+            "fromId": null,
+            "toId": "WH01",
+            "quantity": 201,
+            "arrivesBy": "2026-08-03",
+            "unitCost": 95,
+            "purchaseValue": 19095
+          }
+        ],
+        "coverTargets": [
+          {
+            "productId": "P004",
+            "locationId": "ST01",
+            "coverNeededDays": 21,
+            "unitsNeeded": 0
+          },
+          {
+            "productId": "P004",
+            "locationId": "ST02",
+            "coverNeededDays": 21,
+            "unitsNeeded": 0
+          },
+          {
+            "productId": "P004",
+            "locationId": "ST03",
+            "coverNeededDays": 21,
+            "unitsNeeded": 13
+          },
+          {
+            "productId": "P004",
+            "locationId": "ST04",
+            "coverNeededDays": 21,
+            "unitsNeeded": 15
+          }
+        ],
+        "gaps": [
+          {
+            "productId": "P004",
+            "locationId": "ST03",
+            "shortUnits": 2,
+            "coverNeededDays": 21
+          },
+          {
+            "productId": "P004",
+            "locationId": "ST04",
+            "shortUnits": 1,
+            "coverNeededDays": 21
+          }
+        ],
+        "donorImpact": [
+          {
+            "productId": "P004",
+            "locationId": "WH01",
+            "before": 45,
+            "after": 30,
+            "safetyStock": 30,
+            "reorderPoint": 60
+          },
+          {
+            "productId": "P004",
+            "locationId": "WH02",
+            "before": 40,
+            "after": 30,
+            "safetyStock": 30,
+            "reorderPoint": 60
+          }
+        ],
+        "totals": {
+          "unitsNow": 25,
+          "unitsLater": 0,
+          "unitsBought": 201,
+          "purchaseValue": 19095,
+          "unitsShort": 3
+        }
+      },
+      "buy_only": {
+        "strategy": "buy_only",
+        "asOf": "2026-07-13",
+        "lines": [
+          {
+            "lineId": "P004-purchase-supplier-ST03",
+            "kind": "purchase",
+            "productId": "P004",
+            "fromId": null,
+            "toId": "ST03",
+            "quantity": 16,
+            "arrivesBy": "2026-08-03",
+            "unitCost": 95,
+            "purchaseValue": 1520
+          },
+          {
+            "lineId": "P004-purchase-supplier-ST04",
+            "kind": "purchase",
+            "productId": "P004",
+            "fromId": null,
+            "toId": "ST04",
+            "quantity": 18,
+            "arrivesBy": "2026-08-03",
+            "unitCost": 95,
+            "purchaseValue": 1710
+          }
+        ],
+        "coverTargets": [
+          {
+            "productId": "P004",
+            "locationId": "ST01",
+            "coverNeededDays": 21,
+            "unitsNeeded": 0
+          },
+          {
+            "productId": "P004",
+            "locationId": "ST02",
+            "coverNeededDays": 21,
+            "unitsNeeded": 0
+          },
+          {
+            "productId": "P004",
+            "locationId": "ST03",
+            "coverNeededDays": 21,
+            "unitsNeeded": 13
+          },
+          {
+            "productId": "P004",
+            "locationId": "ST04",
+            "coverNeededDays": 21,
+            "unitsNeeded": 15
+          }
+        ],
+        "gaps": [
+          {
+            "productId": "P004",
+            "locationId": "ST03",
+            "shortUnits": 13,
+            "coverNeededDays": 21
+          },
+          {
+            "productId": "P004",
+            "locationId": "ST04",
+            "shortUnits": 15,
+            "coverNeededDays": 21
+          }
+        ],
+        "donorImpact": [],
+        "totals": {
+          "unitsNow": 0,
+          "unitsLater": 0,
+          "unitsBought": 34,
+          "purchaseValue": 3230,
+          "unitsShort": 28
+        }
+      }
+    },
+    "choice": {
+      "strategy": "transfer_and_wait",
+      "summary": "Move warehouse stock now and use the open order for the rest.",
+      "tradeOffs": [
+        "Relies on a delayed supplier."
+      ]
+    },
+    "review": {
+      "verdict": "pass",
+      "concerns": [],
+      "summary": "The plan states its risks."
+    },
+    "reviewRound": 1,
+    "proposal": {
+      "version": 1,
+      "plan": {
+        "strategy": "transfer_and_wait",
+        "asOf": "2026-07-13",
+        "lines": [
+          {
+            "lineId": "P004-transfer_now-WH01-ST04",
+            "kind": "transfer_now",
+            "productId": "P004",
+            "fromId": "WH01",
+            "toId": "ST04",
+            "quantity": 14,
+            "arrivesBy": "2026-07-16",
+            "unitCost": 95,
+            "purchaseValue": 0
+          },
+          {
+            "lineId": "P004-transfer_now-WH02-ST03",
+            "kind": "transfer_now",
+            "productId": "P004",
+            "fromId": "WH02",
+            "toId": "ST03",
+            "quantity": 10,
+            "arrivesBy": "2026-07-16",
+            "unitCost": 95,
+            "purchaseValue": 0
+          },
+          {
+            "lineId": "P004-transfer_now-WH01-ST03",
+            "kind": "transfer_now",
+            "productId": "P004",
+            "fromId": "WH01",
+            "toId": "ST03",
+            "quantity": 1,
+            "arrivesBy": "2026-07-16",
+            "unitCost": 95,
+            "purchaseValue": 0
+          },
+          {
+            "lineId": "P004-transfer_later-WH01-ST03",
+            "kind": "transfer_later",
+            "productId": "P004",
+            "fromId": "WH01",
+            "toId": "ST03",
+            "quantity": 36,
+            "arrivesBy": "2026-08-02",
+            "unitCost": 95,
+            "purchaseValue": 0
+          },
+          {
+            "lineId": "P004-transfer_later-WH01-ST04",
+            "kind": "transfer_later",
+            "productId": "P004",
+            "fromId": "WH01",
+            "toId": "ST04",
+            "quantity": 35,
+            "arrivesBy": "2026-08-02",
+            "unitCost": 95,
+            "purchaseValue": 0
+          },
+          {
+            "lineId": "P004-transfer_later-WH01-ST01",
+            "kind": "transfer_later",
+            "productId": "P004",
+            "fromId": "WH01",
+            "toId": "ST01",
+            "quantity": 25,
+            "arrivesBy": "2026-08-02",
+            "unitCost": 95,
+            "purchaseValue": 0
+          },
+          {
+            "lineId": "P004-transfer_later-WH01-ST02",
+            "kind": "transfer_later",
+            "productId": "P004",
+            "fromId": "WH01",
+            "toId": "ST02",
+            "quantity": 24,
+            "arrivesBy": "2026-08-02",
+            "unitCost": 95,
+            "purchaseValue": 0
+          },
+          {
+            "lineId": "P004-purchase-supplier-WH02",
+            "kind": "purchase",
+            "productId": "P004",
+            "fromId": null,
+            "toId": "WH02",
+            "quantity": 51,
+            "arrivesBy": "2026-08-03",
+            "unitCost": 95,
+            "purchaseValue": 4845
+          }
+        ],
+        "coverTargets": [
+          {
+            "productId": "P004",
+            "locationId": "ST01",
+            "coverNeededDays": 20,
+            "unitsNeeded": 0
+          },
+          {
+            "productId": "P004",
+            "locationId": "ST02",
+            "coverNeededDays": 20,
+            "unitsNeeded": 0
+          },
+          {
+            "productId": "P004",
+            "locationId": "ST03",
+            "coverNeededDays": 20,
+            "unitsNeeded": 12
+          },
+          {
+            "productId": "P004",
+            "locationId": "ST04",
+            "coverNeededDays": 20,
+            "unitsNeeded": 14
+          }
+        ],
+        "gaps": [
+          {
+            "productId": "P004",
+            "locationId": "ST03",
+            "shortUnits": 1,
+            "coverNeededDays": 20
+          }
+        ],
+        "donorImpact": [
+          {
+            "productId": "P004",
+            "locationId": "WH01",
+            "before": 45,
+            "after": 30,
+            "safetyStock": 30,
+            "reorderPoint": 60
+          },
+          {
+            "productId": "P004",
+            "locationId": "WH02",
+            "before": 40,
+            "after": 30,
+            "safetyStock": 30,
+            "reorderPoint": 60
+          }
+        ],
+        "totals": {
+          "unitsNow": 25,
+          "unitsLater": 120,
+          "unitsBought": 51,
+          "purchaseValue": 4845,
+          "unitsShort": 1
+        }
+      },
+      "text": {
+        "title": "Heatwave cover",
+        "summary": "Move stock now.",
+        "decisionsNeeded": [
+          "Portland is one unit short."
+        ]
+      },
+      "reviewerConcerns": [],
+      "changedByPlanner": null
+    },
+    "decisions": [],
+    "results": [],
+    "outcome": null,
+    "error": null,
+    "events": [
+      {
+        "actor": "Demand Sensing",
+        "title": "Read the situation",
+        "explanation": "Sample answer from a fake agent.",
+        "at": "2026-12-18T02:08:23.193Z",
+        "details": {
+          "answer": {
+            "understood": true,
+            "clarifyingQuestion": null,
+            "productIds": [
+              "P004"
+            ],
+            "locationIds": [
+              "ST01",
+              "ST02",
+              "ST03",
+              "ST04",
+              "WH01",
+              "WH02"
+            ],
+            "relevantSignalIds": [
+              "SIG01",
+              "SIG07"
+            ],
+            "summary": "Sample answer from a fake agent."
+          },
+          "toolUses": [],
+          "rejectedAnswers": []
+        },
+        "seq": 1
+      },
+      {
+        "actor": "Coordinator",
+        "title": "Sent to optimisation",
+        "explanation": "6 product and place combinations need stock. Critical, because a new order would arrive too late: Leaf Blower X2 in Portland (8.0 days left), Leaf Blower X2 in Seattle (6.0 days left). ORD-1001 (200 Interior Paint 1gal) was due 2026-06-22 and has not arrived, so it is not counted. Please check it with the supplier.",
+        "at": "2026-12-18T02:08:23.202Z",
+        "details": {
+          "statuses": [
+            {
+              "productId": "P004",
+              "locationId": "ST01",
+              "onHand": 30,
+              "reorderPoint": 60,
+              "safetyStock": 30,
+              "leadTimeDays": 21,
+              "dailyDemand": 1,
+              "daysOfCover": 30,
+              "status": "at_risk"
+            },
+            {
+              "productId": "P004",
+              "locationId": "ST02",
+              "onHand": 30,
+              "reorderPoint": 60,
+              "safetyStock": 30,
+              "leadTimeDays": 21,
+              "dailyDemand": 1,
+              "daysOfCover": 30,
+              "status": "at_risk"
+            },
+            {
+              "productId": "P004",
+              "locationId": "ST03",
+              "onHand": 8,
+              "reorderPoint": 60,
+              "safetyStock": 30,
+              "leadTimeDays": 21,
+              "dailyDemand": 1,
+              "daysOfCover": 8,
+              "status": "critical"
+            },
+            {
+              "productId": "P004",
+              "locationId": "ST04",
+              "onHand": 6,
+              "reorderPoint": 60,
+              "safetyStock": 30,
+              "leadTimeDays": 21,
+              "dailyDemand": 1,
+              "daysOfCover": 6,
+              "status": "critical"
+            },
+            {
+              "productId": "P004",
+              "locationId": "WH01",
+              "onHand": 45,
+              "reorderPoint": 60,
+              "safetyStock": 30,
+              "leadTimeDays": 21,
+              "dailyDemand": null,
+              "daysOfCover": null,
+              "status": "at_risk"
+            },
+            {
+              "productId": "P004",
+              "locationId": "WH02",
+              "onHand": 40,
+              "reorderPoint": 60,
+              "safetyStock": 30,
+              "leadTimeDays": 21,
+              "dailyDemand": null,
+              "daysOfCover": null,
+              "status": "at_risk"
+            }
+          ],
+          "overdue": [
+            {
+              "orderId": "ORD-1001",
+              "productId": "P007",
+              "locationId": "WH01",
+              "quantity": 200,
+              "expectedDate": "2026-06-22",
+              "daysAway": -21,
+              "overdue": true,
+              "supplierDelayed": false
+            }
+          ]
+        },
+        "seq": 2
+      },
+      {
+        "actor": "Inventory Optimisation",
+        "title": "Chose: transfer and wait",
+        "explanation": "Move warehouse stock now and use the open order for the rest.",
+        "at": "2026-12-18T02:08:23.207Z",
+        "details": {
+          "answer": {
+            "strategy": "transfer_and_wait",
+            "summary": "Move warehouse stock now and use the open order for the rest.",
+            "tradeOffs": [
+              "Relies on a delayed supplier."
+            ]
+          },
+          "toolUses": [],
+          "rejectedAnswers": []
+        },
+        "seq": 3
+      },
+      {
+        "actor": "Plan Reviewer",
+        "title": "Passed the plan",
+        "explanation": "The plan states its risks.",
+        "at": "2026-12-18T02:08:23.207Z",
+        "details": {
+          "answer": {
+            "verdict": "pass",
+            "concerns": [],
+            "summary": "The plan states its risks."
+          },
+          "toolUses": [],
+          "rejectedAnswers": []
+        },
+        "seq": 4
+      },
+      {
+        "actor": "Coordinator",
+        "title": "Sent for drafting",
+        "explanation": "The reviewer passed the plan.",
+        "at": "2026-12-18T02:08:23.207Z",
+        "details": null,
+        "seq": 5
+      },
+      {
+        "actor": "Replenishment Action",
+        "title": "Drafted the proposal",
+        "explanation": "Move stock now.",
+        "at": "2026-12-18T02:08:23.207Z",
+        "details": {
+          "answer": {
+            "title": "Heatwave cover",
+            "summary": "Move stock now.",
+            "decisionsNeeded": [
+              "Portland is one unit short."
+            ]
+          },
+          "toolUses": [],
+          "rejectedAnswers": []
+        },
+        "seq": 6
+      },
+      {
+        "actor": "Coordinator",
+        "title": "Waiting for you",
+        "explanation": "Nothing is moved or bought until you approve this exact version.",
+        "at": "2026-12-18T02:08:23.207Z",
+        "details": null,
+        "seq": 7
+      }
+    ]
+  },
+  "model": "fake",
+  "recordedAt": "2026-12-18T02:08:23.207Z"
+}
