@@ -67,6 +67,16 @@ describe("runAgent", () => {
     expect(result.answer.text).toBe("good");
   });
 
+  it("replaces dashes used as punctuation with commas, without a retry", async () => {
+    const { model } = scripted(
+      ["get_stock", { productId: "P004" }],
+      ["submit_answer", { text: "P004 has 6 left—enough for now — so wait – then recheck. Keep P-004-A as is." }],
+    );
+    const result = await run(model);
+    expect(result.answer.text).toBe("P004 has 6 left, enough for now, so wait, then recheck. Keep P-004-A as is.");
+    expect(result.rejectedAnswers).toEqual([]);
+  });
+
   it("tells the agent when a tool call is wrong, without stopping", async () => {
     const { model } = scripted(
       ["get_stock", { wrong: 1 }], ["nope", {}], ["get_stock", { productId: "P004" }], ["submit_answer", { text: "ok" }],

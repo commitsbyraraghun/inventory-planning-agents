@@ -18,6 +18,19 @@ export class AgentAnswerError extends Error {}
 const SUBMIT = "submit_answer";
 const MAX_TURNS = 8;
 
+/**
+ * Every answer is shown to people, and the page uses no dashes as punctuation. An em dash, or an en dash
+ * with spaces around it, becomes a comma. Hyphens inside words and ids are left alone.
+ */
+export function plainDashes<T>(value: T): T {
+  if (typeof value === "string") return value.replace(/\s*(?:—|\s–\s)\s*/g, ", ") as T;
+  if (Array.isArray(value)) return value.map(plainDashes) as T;
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, v]) => [key, plainDashes(v)])) as T;
+  }
+  return value;
+}
+
 const spec = (name: string, description: string, schema: z.ZodType): ToolSpec => {
   const { $schema: _ignored, ...parameters } = z.toJSONSchema(schema) as Record<string, unknown>;
   return { name, description, parameters };
@@ -61,7 +74,7 @@ export async function runAgent<T>(options: {
     } catch {
       return { problem: "The answer was not valid JSON." };
     }
-    const parsed = output.safeParse(json);
+    const parsed = output.safeParse(plainDashes(json));
     if (!parsed.success) return { problem: z.prettifyError(parsed.error) };
     const problems = options.check?.(parsed.data) ?? [];
     const invented = unsupportedNumbers(parsed.data, input + JSON.stringify(toolUses.map((use) => use.output)));
