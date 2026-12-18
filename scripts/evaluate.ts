@@ -15,6 +15,7 @@ import { SCENARIOS } from "./scenarios";
 type Result = {
   test: string; run: number; reachedDecision: boolean; scopeCorrect: boolean | null; strategy: string | null;
   choiceBeaten: boolean | null;
+  choiceSummary?: string | null; reviewNotes?: string[];
   sentBack: number; rejectedAnswers: number; rejectedReasons: string[]; caughtPlantedMistake: boolean | null; error: string | null; aiCalls: number;
 };
 
@@ -56,6 +57,8 @@ try {
           scopeCorrect: a ? same(a.productIds, scenario.expected.productIds) && same(a.locationIds, scenario.expected.locationIds) : null,
           strategy: state.choice?.strategy ?? null,
           choiceBeaten: choiceBeaten(state),
+          choiceSummary: state.choice?.summary ?? null,
+          reviewNotes: state.events.filter((e) => e.actor === "Plan Reviewer").map((e) => `${e.title}: ${e.explanation}`.slice(0, 400)),
           sentBack: Math.max(0, state.reviewRound - 1),
           rejectedAnswers: rejectedReasons(state).length,
           rejectedReasons: rejectedReasons(state),

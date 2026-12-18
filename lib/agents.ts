@@ -132,7 +132,7 @@ Steps: 1. Call list_catalogue and match the request to products and locations. A
       requiredTools: ["compare_plans"],
       instructions: `You are the Inventory Optimisation agent. ${RULES}
 The calculator has already worked out three options. Call compare_plans, choose one and explain the choice. You cannot change any quantity.
-Weigh: how many units shops are short before supply arrives, how much money is spent, how low warehouses go, and whether the option relies on an open order from a delayed supplier.
+Weigh: how many units shops are short before supply arrives, how much money is spent, how low warehouses go, and which suppliers each option depends on. Open orders and new purchases from the same delayed supplier share its delay.
 If reviewer concerns are given, address each one in your summary or trade-offs.`,
     }),
 
