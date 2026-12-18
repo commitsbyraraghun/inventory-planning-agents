@@ -1,4 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { SOURCE_TABLES, type Dataset } from "./data";
 import type { RunState } from "./run";
 
@@ -11,29 +11,32 @@ export interface RunStore {
 }
 
 export function supabaseStore(): RunStore {
-  const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
-    auth: { persistSession: false },
-  });
+  // Created on first use, so the app still starts (with live runs off) before Supabase is set up.
+  let client: SupabaseClient | undefined;
+  const connect = () =>
+    (client ??= createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+      auth: { persistSession: false },
+    }));
   return {
     async get(id) {
-      const { data, error } = await db.from("runs").select("state").eq("id", id).maybeSingle();
+      const { data, error } = await connect().from("runs").select("state").eq("id", id).maybeSingle();
       if (error) throw error;
       return (data?.state as RunState) ?? null;
     },
     async save(state) {
-      const { data, error } = await db.rpc("save_run", { p_state: state, p_expected_revision: state.revision });
+      const { data, error } = await connect().rpc("save_run", { p_state: state, p_expected_revision: state.revision });
       if (error) throw error;
       return data ? { ...state, revision: state.revision + 1 } : null;
     },
     async countLiveRunsSince(isoTime) {
-      const { count, error } = await db.from("runs").select("id", { count: "exact", head: true })
+      const { count, error } = await connect().from("runs").select("id", { count: "exact", head: true })
         .eq("source", "live").gte("created_at", isoTime);
       if (error) throw error;
       return count ?? 0;
     },
     async loadDataset() {
       const tables = await Promise.all(SOURCE_TABLES.map(async (table) => {
-        const { data, error } = await db.from(table).select("*");
+        const { data, error } = await connect().from(table).select("*");
         if (error) throw error;
         return [table, data] as const;
       }));

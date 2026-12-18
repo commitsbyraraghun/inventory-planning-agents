@@ -29,18 +29,21 @@ export const modelName = () => process.env.LLM_MODEL ?? "openai/gpt-6-luna";
 type Effort = "low" | "medium" | "high";
 
 export function createModel(options: { fetch?: typeof fetch; maxRetries?: number } = {}): Model {
-  const client = new OpenAI({
-    apiKey: process.env.LLM_API_KEY,
-    baseURL: process.env.LLM_BASE_URL ?? "https://openrouter.ai/api/v1",
-    maxRetries: options.maxRetries ?? 2,
-    timeout: 25_000,
-    fetch: options.fetch,
-  });
+  // Created on first use, so the app still starts (with live runs off) when no key is set.
+  let client: OpenAI | undefined;
+  const getClient = () =>
+    (client ??= new OpenAI({
+      apiKey: process.env.LLM_API_KEY,
+      baseURL: process.env.LLM_BASE_URL ?? "https://openrouter.ai/api/v1",
+      maxRetries: options.maxRetries ?? 2,
+      timeout: 25_000,
+      fetch: options.fetch,
+    }));
   const effort = (process.env.LLM_REASONING_EFFORT ?? "low") as Effort;
   return {
     async complete(messages, tools) {
       try {
-        const response = await client.chat.completions.create({
+        const response = await getClient().chat.completions.create({
           model: modelName(),
           reasoning_effort: effort,
           max_completion_tokens: 4000, // reasoning counts towards this, so keep headroom
