@@ -1,0 +1,6 @@
+{"test":"heatwave","run":1,"reachedDecision":true,"scopeCorrect":true,"strategy":"transfer_and_buy","choiceBeaten":true,"sentBack":0,"rejectedAnswers":1,"caughtPlantedMistake":null,"error":null,"aiCalls":10}
+{"test":"heatwave","run":2,"reachedDecision":true,"scopeCorrect":true,"strategy":"transfer_and_buy","choiceBeaten":true,"sentBack":1,"rejectedAnswers":1,"caughtPlantedMistake":null,"error":null,"aiCalls":14}
+{"test":"all-locations","run":1,"reachedDecision":true,"scopeCorrect":true,"strategy":"transfer_and_wait","choiceBeaten":false,"sentBack":1,"rejectedAnswers":1,"caughtPlantedMistake":null,"error":null,"aiCalls":14}
+{"test":"all-locations","run":2,"reachedDecision":true,"scopeCorrect":true,"strategy":"transfer_and_buy","choiceBeaten":true,"sentBack":1,"rejectedAnswers":2,"caughtPlantedMistake":null,"error":null,"aiCalls":15}
+{"test":"planted-mistake","run":1,"reachedDecision":false,"scopeCorrect":null,"strategy":"buy_only","choiceBeaten":null,"sentBack":0,"rejectedAnswers":0,"caughtPlantedMistake":true,"error":null,"aiCalls":2}
+{"test":"planted-mistake","run":2,"reachedDecision":false,"scopeCorrect":null,"strategy":"buy_only","choiceBeaten":null,"sentBack":0,"rejectedAnswers":0,"caughtPlantedMistake":true,"error":null,"aiCalls":2}
