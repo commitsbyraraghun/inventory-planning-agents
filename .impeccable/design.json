@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T12:00:00Z",
+  "title": "Design System: Agentic Inventory Planning",
+  "extensions": {
+    "colorMeta": {
+      "agent": {
+        "role": "primary",
+        "displayName": "Agent Line Orange",
+        "canonical": "#e8590c",
+        "tonalRamp": [
+          "#3d1603",
+          "#5e2205",
+          "#843007",
+          "#a8400a",
+          "#e8590c",
+          "#f58a4f",
+          "#fbbd97",
+          "#fee9db"
+        ]
+      },
+      "agent-ink": {
+        "role": "primary",
+        "displayName": "Agent Ink",
+        "canonical": "#a8400a",
+        "tonalRamp": [
+          "#3d1603",
+          "#5e2205",
+          "#843007",
+          "#a8400a",
+          "#c84d0b",
+          "#f58a4f",
+          "#fbbd97",
+          "#fee9db"
+        ]
+      },
+      "code": {
+        "role": "secondary",
+        "displayName": "Code Interchange Blue",
+        "canonical": "#1f5fbf",
+        "tonalRamp": [
+          "#0a1d3b",
+          "#0f2d5c",
+          "#163f80",
+          "#1b50a2",
+          "#1f5fbf",
+          "#5c8ddb",
+          "#a3c0ee",
+          "#e3ecfb"
+        ]
+      },
+      "person": {
+        "role": "tertiary",
+        "displayName": "Terminus Green",
+        "canonical": "#0b7a4b",
+        "tonalRamp": [
+          "#032617",
+          "#053d26",
+          "#075c38",
+          "#0b7a4b",
+          "#139a61",
+          "#4fc08f",
+          "#9fe0c2",
+          "#e2f6ec"
+        ]
+      },
+      "person-ink": {
+        "role": "tertiary",
+        "displayName": "Person Ink",
+        "canonical": "#075c38",
+        "tonalRamp": [
+          "#032617",
+          "#053d26",
+          "#075c38",
+          "#0b7a4b",
+          "#139a61",
+          "#4fc08f",
+          "#9fe0c2",
+          "#e2f6ec"
+        ]
+      },
+      "alarm": {
+        "role": "tertiary",
+        "displayName": "Alarm Red",
+        "canonical": "#c8102e",
+        "tonalRamp": [
+          "#3d0510",
+          "#5e0818",
+          "#800b21",
+          "#a00d25",
+          "#c8102e",
+          "#e5566c",
+          "#f4a5b1",
+          "#fdf3f4"
+        ]
+      },
+      "alarm-ink": {
+        "role": "tertiary",
+        "displayName": "Alarm Ink",
+        "canonical": "#a00d25",
+        "tonalRamp": [
+          "#3d0510",
+          "#5e0818",
+          "#800b21",
+          "#a00d25",
+          "#c8102e",
+          "#e5566c",
+          "#f4a5b1",
+          "#fdf3f4"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#16181d",
+        "tonalRamp": [
+          "#16181d",
+          "#2c3038",
+          "#474c57",
+          "#6b7180",
+          "#8a909c",
+          "#b3b8c1",
+          "#d5d8de",
+          "#f2f3f5"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Two",
+        "canonical": "#474c57",
+        "tonalRamp": [
+          "#16181d",
+          "#2c3038",
+          "#474c57",
+          "#6b7180",
+          "#8a909c",
+          "#b3b8c1",
+          "#d5d8de",
+          "#f2f3f5"
+        ]
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Faint Grey",
+        "canonical": "#8a909c",
+        "tonalRamp": [
+          "#16181d",
+          "#2c3038",
+          "#474c57",
+          "#6b7180",
+          "#8a909c",
+          "#b3b8c1",
+          "#d5d8de",
+          "#f2f3f5"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule Grey",
+        "canonical": "#d5d8de",
+        "tonalRamp": [
+          "#16181d",
+          "#2c3038",
+          "#474c57",
+          "#6b7180",
+          "#8a909c",
+          "#b3b8c1",
+          "#d5d8de",
+          "#f2f3f5"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Platform Grey",
+        "canonical": "#f2f3f5",
+        "tonalRamp": [
+          "#16181d",
+          "#2c3038",
+          "#474c57",
+          "#6b7180",
+          "#8a909c",
+          "#b3b8c1",
+          "#d5d8de",
+          "#f2f3f5"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Map Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#16181d",
+          "#2c3038",
+          "#474c57",
+          "#6b7180",
+          "#8a909c",
+          "#d5d8de",
+          "#f2f3f5",
+          "#ffffff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one page headline, max 26ch."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Journey, terminus and arrival section heads."
+      },
+      "title": {
+        "displayName": "Station name",
+        "purpose": "Station names, departure destinations, actors."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text at 62 to 72ch, tabular numerals on."
+      },
+      "label": {
+        "displayName": "Plate label",
+        "purpose": "Status plates, branch plates, loop label; sentence case."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Raw agent output and inline code only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "train",
+        "value": "0 0 0 4px #16181d, 0 6px 16px rgba(22, 24, 29, 0.28)",
+        "purpose": "The moving train marker only."
+      },
+      {
+        "name": "calling-pulse",
+        "value": "0 0 0 0 rgba(232, 89, 12, 0.5) to 0 0 0 14px rgba(232, 89, 12, 0) over 1.1s",
+        "purpose": "Working station and moving train."
+      },
+      {
+        "name": "chosen-ring",
+        "value": "0 0 0 4px #ffffff, 0 0 0 7px var(--agent)",
+        "purpose": "Selected departure; blue for the live departure."
+      },
+      {
+        "name": "plate-stroke",
+        "value": "inset 0 0 0 2px #16181d",
+        "purpose": "Outlined status and branch plates, notices."
+      },
+      {
+        "name": "input-focus",
+        "value": "0 0 0 3px rgba(31, 95, 191, 0.2)",
+        "purpose": "Focused input halo with a blue stroke."
+      }
+    ],
+    "motion": [
+      {
+        "name": "snap",
+        "value": "cubic-bezier(0.3, 1.25, 0.5, 1)",
+        "purpose": "Train and lit line snapping to a stop with slight overshoot (420 to 460ms)."
+      },
+      {
+        "name": "out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "State transitions, pulses and stop arrival (160 to 360ms)."
+      },
+      {
+        "name": "arrive",
+        "value": "360ms translateY(-10px) to 0 with fade",
+        "purpose": "A new stop dropping into the timeline."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition off",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink, square-ended action such as Depart.",
+      "html": "<button class=\"ds-btn-primary\">Depart</button>",
+      "css": ".ds-btn-primary { font-family: var(--font-sign), 'Helvetica Neue', Arial, sans-serif; font-weight: 700; font-size: 17px; cursor: pointer; border-radius: 2px; padding: 12px 22px; border: 2px solid #16181d; background: #16181d; color: #fff; transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { transform: translateY(-2px); } .ds-btn-primary:focus-visible { outline: 3px solid #1f5fbf; outline-offset: 3px; }"
+    },
+    {
+      "name": "Approve Button",
+      "kind": "button",
+      "refersTo": "button-approve",
+      "description": "Green primary, reserved for a person's yes.",
+      "html": "<button class=\"ds-btn-approve\">Approve version 1</button>",
+      "css": ".ds-btn-approve { font-family: var(--font-sign), 'Helvetica Neue', Arial, sans-serif; font-weight: 700; font-size: 17px; cursor: pointer; border-radius: 2px; padding: 12px 22px; border: 2px solid #0b7a4b; background: #0b7a4b; color: #fff; transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-approve:hover { transform: translateY(-2px); } .ds-btn-approve:focus-visible { outline: 3px solid #1f5fbf; outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined ink action such as Make version 2 or Reject.",
+      "html": "<button class=\"ds-btn-secondary\">Make version 2</button>",
+      "css": ".ds-btn-secondary { font-family: var(--font-sign), 'Helvetica Neue', Arial, sans-serif; font-weight: 700; font-size: 17px; cursor: pointer; border-radius: 2px; padding: 12px 22px; border: 2px solid #16181d; background: #fff; color: #16181d; transition: background 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-secondary:hover { background: #f2f3f5; } .ds-btn-secondary:focus-visible { outline: 3px solid #1f5fbf; outline-offset: 3px; }"
+    },
+    {
+      "name": "Departure Sign",
+      "kind": "custom",
+      "refersTo": "departure-recorded",
+      "description": "Platform departure board used as the main choice; recorded is ink, live is paper with a blue ring.",
+      "html": "<div class=\"ds-deps\"><button class=\"ds-dep\"><span class=\"ds-plat\">1</span><span class=\"ds-dest\">Watch the recorded run</span><span class=\"ds-via\">A real run, replayed.</span></button><button class=\"ds-dep ds-live\"><span class=\"ds-plat\">2</span><span class=\"ds-dest\">Run it live</span><span class=\"ds-via\">Needs an access code.</span></button></div>",
+      "css": ".ds-deps { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .ds-dep { font-family: var(--font-sign), 'Helvetica Neue', Arial, sans-serif; text-align: left; cursor: pointer; display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-items: center; padding: 18px 24px; border-radius: 2px; border: 3px solid #16181d; background: #16181d; color: #fff; transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-plat { grid-row: span 2; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1.5rem; background: #e8590c; color: #fff; } .ds-dest { font-weight: 800; font-size: 1.4rem; letter-spacing: -0.015em; line-height: 1.15; } .ds-via { font-size: 0.92rem; color: #cfd2d9; margin-top: 4px; } .ds-live { background: #fff; color: #16181d; } .ds-live .ds-plat { background: #fff; color: #1f5fbf; box-shadow: inset 0 0 0 5px #1f5fbf; } .ds-live .ds-via { color: #474c57; } .ds-dep:hover { transform: translateY(-3px); } .ds-dep:focus-visible { outline: 3px solid #1f5fbf; outline-offset: 3px; }"
+    },
+    {
+      "name": "Route Chip",
+      "kind": "chip",
+      "refersTo": "route-chip",
+      "description": "Scenario selector; selected inverts to ink.",
+      "html": "<div class=\"ds-routes\"><button class=\"ds-route ds-sel\">Heatwave, Pacific Northwest</button><button class=\"ds-route\">Leaf blowers, all locations</button></div>",
+      "css": ".ds-routes { display: flex; flex-wrap: wrap; gap: 8px; } .ds-route { font-family: var(--font-sign), 'Helvetica Neue', Arial, sans-serif; font-size: 0.92rem; font-weight: 600; cursor: pointer; border-radius: 2px; padding: 8px 14px; border: 2px solid #16181d; background: #fff; color: #16181d; transition: background 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-route:hover { background: #f2f3f5; } .ds-route.ds-sel { background: #16181d; color: #fff; } .ds-route:focus-visible { outline: 3px solid #1f5fbf; outline-offset: 3px; }"
+    },
+    {
+      "name": "Status Plates",
+      "kind": "chip",
+      "refersTo": "status-sign",
+      "description": "Square station status plates, one colour per meaning.",
+      "html": "<div class=\"ds-plates\"><span class=\"ds-st ds-passed\">Done</span><span class=\"ds-st ds-working\">Working</span><span class=\"ds-st ds-waiting\">Waiting for you</span><span class=\"ds-st ds-out\">Sent back once</span><span class=\"ds-st\">Not yet</span></div>",
+      "css": ".ds-plates { display: flex; flex-wrap: wrap; gap: 8px; } .ds-st { font-family: var(--font-sign), 'Helvetica Neue', Arial, sans-serif; font-size: 0.78rem; font-weight: 700; line-height: 1; padding: 6px 10px 5px; border-radius: 1px; background: #f2f3f5; color: #474c57; } .ds-passed { background: #16181d; color: #fff; } .ds-working { background: #e8590c; color: #fff; } .ds-waiting { background: #0b7a4b; color: #fff; } .ds-out { background: #fff; color: #16181d; box-shadow: inset 0 0 0 2px #16181d; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Square field with a grey stroke that turns blue on focus.",
+      "html": "<label class=\"ds-field\">Access code<input class=\"ds-input\" placeholder=\"From Rahul\"></label>",
+      "css": ".ds-field { display: grid; gap: 6px; font-family: var(--font-sign), 'Helvetica Neue', Arial, sans-serif; font-weight: 700; font-size: 0.9rem; color: #16181d; max-width: 360px; } .ds-input { font: inherit; font-weight: 400; font-size: 17px; width: 100%; padding: 10px 12px; border: 2px solid #d5d8de; border-radius: 2px; background: #fff; color: #16181d; transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-input:hover { border-color: #8a909c; } .ds-input:focus-visible { outline: none; border-color: #1f5fbf; box-shadow: 0 0 0 3px rgba(31, 95, 191, 0.2); }"
+    },
+    {
+      "name": "Sign Band",
+      "kind": "nav",
+      "refersTo": "sign-band",
+      "description": "Full-width ink header with roundel brand and white links that take an orange underline bar on hover.",
+      "html": "<header class=\"ds-band\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-roundel\"></span>Agentic Inventory Planning</a><nav class=\"ds-nav\"><a href=\"#\">The line</a><a href=\"#\">How it works</a><a href=\"#\" class=\"ds-by\">Built by Rahul Raghunathan</a></nav></header>",
+      "css": ".ds-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 28px; padding: 14px 32px; background: #16181d; color: #fff; font-family: var(--font-sign), 'Helvetica Neue', Arial, sans-serif; } .ds-brand { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.05rem; } .ds-roundel { width: 26px; height: 26px; border-radius: 50%; border: 6px solid #e8590c; background: #fff; position: relative; } .ds-roundel::after { content: ''; position: absolute; left: -9px; right: -9px; top: 50%; height: 6px; margin-top: -3px; background: #16181d; } .ds-nav { display: flex; gap: 6px 24px; } .ds-nav a { color: #fff; text-decoration: none; font-weight: 600; padding: 4px 0; border-bottom: 3px solid transparent; } .ds-nav a:hover { border-bottom-color: #e8590c; } .ds-nav a.ds-by { color: #d9dce2; font-weight: 400; } .ds-nav a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Line Map",
+      "kind": "custom",
+      "refersTo": "line-map",
+      "description": "Stations on an 8px line: orange for agents, green into the terminus, blue interchange rings for code.",
+      "html": "<div class=\"ds-map\"><div class=\"ds-rail\"></div><div class=\"ds-ix\" style=\"left:30%\"></div><div class=\"ds-ix\" style=\"left:70%\"></div><div class=\"ds-stn\" style=\"left:10%\"><span class=\"ds-mk\"></span><b>Sense</b></div><div class=\"ds-stn\" style=\"left:50%\"><span class=\"ds-mk\"></span><b>Review</b></div><div class=\"ds-stn ds-end\" style=\"left:90%\"><span class=\"ds-mk\"></span><b>You decide</b></div></div>",
+      "css": ".ds-map { position: relative; height: 110px; font-family: var(--font-sign), 'Helvetica Neue', Arial, sans-serif; } .ds-rail { position: absolute; left: 10%; right: 10%; top: 30px; height: 8px; margin-top: -4px; border-radius: 2px; background: linear-gradient(90deg, #e8590c 0 62%, #0b7a4b 62% 100%); } .ds-ix { position: absolute; top: 30px; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #fff; border: 4px solid #1f5fbf; box-sizing: border-box; } .ds-stn { position: absolute; top: 16px; transform: translateX(-50%); display: grid; justify-items: center; gap: 8px; } .ds-mk { width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 6px solid #16181d; box-sizing: border-box; } .ds-end .ds-mk { border-color: #0b7a4b; } .ds-stn b { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.01em; color: #16181d; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Transit Network Map",
+    "overview": "The whole product is drawn as a metro line on white map paper. Every run travels the same route: four agent stations joined by an orange line, small blue interchange rings where coded steps happen, a dashed loop where the reviewer may send work back once, and a green terminus where a person decides. The visitor reads the system the way they read a transit diagram: by colour of line, by shape of stop, and by where the train is.\n\nThe material is signage, not interface chrome. Ink sign bands carry navigation and headings, labels are square-ended plates in bold Overpass, and structure is drawn with thick strokes (the 8px line weight) rather than boxed into cards. Motion is discrete: a train snaps to a stop with a slight overshoot, a station calls with a ring pulse, a stop arrives in the timeline. Nothing drifts.\n\nDensity is moderate and calm. One wide map, a pair of departure signs, then the journey and the terminus below, each separated by a heavy rule rather than a container.",
+    "keyCharacteristics": [
+      "One meaning per line colour: orange is an agent, blue is code, green is a person, red is accepted risk only.",
+      "Thick 8px strokes for every line, rule and section break.",
+      "Ink sign bands and square-ended plates; corners are 1 to 2px, only stops and rings are round.",
+      "Overpass bold for anything that names a place; tabular numerals everywhere.",
+      "Flat paper; depth appears only on the moving train and as a state response."
+    ],
+    "rules": [
+      {
+        "name": "The One Meaning Per Line Rule",
+        "body": "Orange is an agent, blue is code, green is a person. A colour never appears in a role that belongs to another line; decoration does not get a line colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Alarm Is Labelled Rule",
+        "body": "Red appears only for accepted risk and never alone: it is always a hatch band plus a written heading.",
+        "section": "colors"
+      },
+      {
+        "name": "The Station Name Rule",
+        "body": "If it names a stop, a destination or an actor, it is Overpass 800 with slight negative tracking. Everything else is regular weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Sign Rule",
+        "body": "Signs and plates read as sentences (\"Waiting for you\", \"Sent back once\"); no uppercase tracking, no small labels above headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Map Rule",
+        "body": "Surfaces are flat at rest. Nothing is a card with a shadow; a shadow appears only on the train or as a response to hover.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do give every line, rule and section break the 8px stroke weight (--line).",
+      "Do keep one meaning per colour: orange agent, blue code, green person, red accepted risk with a hatch and heading.",
+      "Do set station names, destinations and section heads in Overpass 800 with negative tracking.",
+      "Do keep numbers tabular and put a day scale under every proposed move.",
+      "Do move in discrete steps: snap with the overshoot curve, pulse to show work, and drop new stops in; honour reduced motion by switching all of it off.",
+      "Do separate sections with heavy rules instead of wrapping them in containers."
+    ],
+    "donts": [
+      "Don't use cards with shadows; the map is flat paper.",
+      "Don't use red for emphasis, errors of style, or decoration; it means accepted risk only.",
+      "Don't round signs and buttons beyond 2px; circles belong to stops, rings and the train.",
+      "Don't add uppercase tracked labels or small eyebrow text above headings.",
+      "Don't animate with drift, parallax or continuous ambient motion.",
+      "Don't use em dashes in any copy."
+    ]
+  }
+}
