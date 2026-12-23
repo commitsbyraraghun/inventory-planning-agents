@@ -1,6 +1,8 @@
 node_modules/
 .next/
-.env*.local
+# Settings files hold keys: ignore all of them except the blank template
+.env*
+!.env.example
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
